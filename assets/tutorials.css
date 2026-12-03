@@ -1,0 +1,92 @@
+@import url("../assets/bootstrap.min.css");
+
+/* SFD tutorial theme. This file is the committed source; `just post` copies it
+ * over tutorials/style.css on every sync, so the game bundle stays pristine.
+ * Colors follow the system theme via prefers-color-scheme. */
+
+:root {
+  --sfd-body-bg: #e8e6e1;
+  --sfd-content-bg: #ffffff;
+  --sfd-text: #212529;
+  --sfd-accent: #7a5c14;
+  --sfd-accent-hover: #5c460e;
+  --sfd-code-bg: #f1efe9;
+  --sfd-code-text: #212529;
+  --sfd-border: #d6d2c7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sfd-body-bg: #2b2b2b;
+    --sfd-content-bg: #000000;
+    --sfd-text: #dddddd;
+    --sfd-accent: #cba75d;
+    --sfd-accent-hover: #e0bd78;
+    --sfd-code-bg: #1e1e1e;
+    --sfd-code-text: #e8e8e8;
+    --sfd-border: #444444;
+  }
+}
+
+body {
+  background-color: var(--sfd-body-bg);
+  color: var(--sfd-text);
+}
+
+.content {
+  background-color: var(--sfd-content-bg);
+  max-width: 960px;
+  margin: 1rem auto;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--sfd-border);
+}
+
+.content h2 {
+  color: var(--sfd-accent);
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.content a {
+  color: var(--sfd-accent);
+}
+
+.content a:hover {
+  color: var(--sfd-accent-hover);
+}
+
+.content .text-strong {
+  color: var(--sfd-accent);
+  font-weight: bold;
+}
+
+.content .text-italics {
+  font-style: italic;
+}
+
+.codebox {
+  margin: 1em 0;
+}
+
+.codebox > p {
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.nfo {
+  background-color: var(--sfd-code-bg);
+  color: var(--sfd-code-text);
+  font-family: Terminal, monospace;
+  white-space: pre;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--sfd-border);
+  overflow-x: auto;
+}
+
+.nfo code {
+  color: inherit;
+  background: none;
+  padding: 0;
+}

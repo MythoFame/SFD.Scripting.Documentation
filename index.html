@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" data-bs-theme="auto">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,23 +12,52 @@
     <meta property="og:image" content="https://mythofame.github.io/SFD.Scripting.Documentation/api/SFDLogoAPI.png" />
     <meta name="twitter:card" content="summary" />
     <title>Superfighters Deluxe - Scripting Documentation</title>
-    <link rel="stylesheet" type="text/css" href="./tutorials/style.css" />
+    <script>
+    (() => {
+      const setTheme = () => document.documentElement.setAttribute('data-bs-theme',
+        window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      setTheme();
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setTheme);
+    })();
+    </script>
+    <link rel="stylesheet" type="text/css" href="./assets/bootstrap.min.css" />
+    <style>
+      .sfd-hero img { image-rendering: pixelated; }
+      .sfd-accent { color: #CBA75D; }
+      [data-bs-theme="light"] .sfd-accent { color: #7A5C14; }
+    </style>
 </head>
 <body>
 
-<div class="content">
-    <h2>Superfighters Deluxe - Scripting Documentation</h2>
-    <br />
-    Mirrored from the HTML bundled with the game. Pick a section below:
-    <br /><br />
-    <a href="./api/index.html">Script API (Doxygen)</a>
-    <br />
-    Full class and member reference for the in-game script interface.
-    <br /><br />
-    <a href="./tutorials/scripting_00_index.html">Script Tutorials</a>
-    <br />
-    Step-by-step guides: getting started, spawning, joints, events, raycasts and more.
-    <br /><br />
+<div class="container py-5" style="max-width: 860px;">
+    <div class="text-center mb-4 sfd-hero">
+        <img src="./api/SFDLogoAPI.png" alt="Superfighters Deluxe logo" width="72" height="72" />
+        <h1 class="mt-3">Superfighters Deluxe <span class="sfd-accent">Scripting Documentation</span></h1>
+        <p class="lead text-body-secondary">Mirrored from the HTML bundled with the game.</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="card-title h5">Script API</h2>
+                    <p class="card-text text-body-secondary">Full Doxygen class and member reference for the in-game script interface.</p>
+                    <a href="./api/index.html" class="btn btn-primary mt-auto align-self-start">Open API reference</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="card-title h5">Script Tutorials</h2>
+                    <p class="card-text text-body-secondary">Step-by-step guides: getting started, spawning, joints, events, raycasts and more.</p>
+                    <a href="./tutorials/scripting_00_index.html" class="btn btn-primary mt-auto align-self-start">Open tutorials</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="text-center text-body-secondary mt-4 mb-0"><small>Follows your system light/dark theme.</small></p>
 </div>
 
 </body>

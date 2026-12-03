@@ -17,6 +17,12 @@ Both sections are the raw HTML **bundled with the game**:
 | Script API (Doxygen) | `Content/Data/Misc/ScriptAPI/html/` | [`api/`](https://mythofame.github.io/SFD.Scripting.Documentation/api/) |
 | Script Tutorials | `Content/Data/Misc/ScriptTutorials/` | [`tutorials/scripting_00_index.html`](https://mythofame.github.io/SFD.Scripting.Documentation/tutorials/scripting_00_index.html) |
 
+The root [`index.html`](index.html) is hand-written (Bootstrap, follows your system
+light/dark theme). The tutorials keep their game markup, but `just post` replaces
+their stylesheet with the committed [`assets/tutorials.css`](assets/tutorials.css)
+on every sync. Vendored [`assets/bootstrap.min.css`](assets/bootstrap.min.css)
+(Bootstrap 5.3.9, MIT) styles both with no CDN needed.
+
 ## 🚀 Updating after a game patch
 
 Syncing is manual: copy the bundled HTML over the site folders with [`just`](https://just.systems/).

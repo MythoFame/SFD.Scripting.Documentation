@@ -36,6 +36,8 @@ sync v="":
 post:
     #!/usr/bin/env bash
     set -euo pipefail
+    cp ./assets/tutorials.css ./tutorials/style.css
+    echo "patched tutorials stylesheet from assets/tutorials.css"
     find ./api ./tutorials -type d -exec chmod 755 {} +
     find ./api ./tutorials -type f -exec chmod 644 {} +
     echo "normalized permissions (dirs 755, files 644)"
