@@ -40,11 +40,12 @@ def optimize_pngs() -> None:
     if shutil.which("oxipng") is None:
         print("warning: oxipng not installed, skipping PNG optimization")
         return
-    pngs = [p for d in (API, TUTORIALS) for p in d.rglob("*.png")]
     subprocess.run(
-        ["oxipng", "-o", "4", "--strip", "safe", "--quiet", *pngs], check=True
+        ["oxipng", "-o", "4", "--strip", "safe", "--quiet", "-r", str(API), str(TUTORIALS)],
+        check=True,
     )
-    print(f"optimized PNGs ({len(pngs)} files)")
+    count = sum(1 for d in (API, TUTORIALS) for _ in d.rglob("*.png"))
+    print(f"optimized PNGs ({count} files)")
 
 
 def replace_logo() -> None:
@@ -54,11 +55,18 @@ def replace_logo() -> None:
     print(f"replaced {dst.relative_to(ROOT)} with {src.relative_to(ROOT)}")
 
 
+THEME_MARKER = "/* SFD dark theme overlay"
+
+
 def append_doxygen_theme() -> None:
     src = ROOT / "assets" / "doxygen-dark.css"
     dst = API / "doxygen.css"
-    with open(dst, "a") as f:
-        f.write("\n" + src.read_text())
+    css = dst.read_text()
+    # Strip any previously appended block (post must survive repeat runs
+    # without an intervening rsync); the theme always lives at EOF.
+    css = css.split(THEME_MARKER)[0].rstrip() + "\n"
+    with open(dst, "w") as f:
+        f.write(css + "\n" + src.read_text())
     print(f"appended dark theme to {dst.relative_to(ROOT)}")
 
 
