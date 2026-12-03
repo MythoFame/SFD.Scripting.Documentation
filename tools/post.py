@@ -4,7 +4,8 @@
 Steps (add new normalization here, keep each one idempotent):
   1. Replace tutorials/style.css with a one-line import of assets/tutorials.css.
   2. Append assets/doxygen-dark.css to api/doxygen.css (dark-mode overlay).
-  3. Normalize permissions (dirs 755, files 644).
+  3. Replace api/SFDLogoAPI.png with the committed assets/SFDLogoAPI.png.
+  4. Normalize permissions (dirs 755, files 644).
   4. Losslessly optimize PNGs with oxipng (skipped if not installed).
   5. Tag every C# snippet and inject the vendored highlight.js loader.
 """
@@ -46,6 +47,13 @@ def optimize_pngs() -> None:
     print(f"optimized PNGs ({len(pngs)} files)")
 
 
+def replace_logo() -> None:
+    src = ROOT / "assets" / "SFDLogoAPI.png"
+    dst = API / "SFDLogoAPI.png"
+    shutil.copyfile(src, dst)
+    print(f"replaced {dst.relative_to(ROOT)} with {src.relative_to(ROOT)}")
+
+
 def append_doxygen_theme() -> None:
     src = ROOT / "assets" / "doxygen-dark.css"
     dst = API / "doxygen.css"
@@ -85,6 +93,7 @@ def main() -> None:
             sys.exit(f"error: missing {d} (run the copy step first)")
     patch_stylesheet()
     append_doxygen_theme()
+    replace_logo()
     normalize_permissions()
     optimize_pngs()
     highlight_tutorials()
