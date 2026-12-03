@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 14 - RayCast and HitTest</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 14 - RayCast and HitTest</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to perform RayCasts in the world between two points.<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>
+// Example script how to RayCast in the world from a player and show some debugging information about the hit objects while testing the map in the editor.
+public void OnStartup()
+{
+	Game.Events.StartUpdateCallback(OnUpdate, 0);	
+}
+
+public void OnUpdate(float ms)
+{
+	IUser[] users = Game.GetActiveUsers();
+	IPlayer plr = (users != null &amp;&amp; users.Length &gt; 0 ? users[0].GetPlayer() : null); // any player instance
+	
+	if (plr != null) {
+		Vector2 worldPos = plr.GetWorldPosition() + Vector2.UnitY * 12f;
+		Vector2 worldPosEnd = worldPos + plr.AimVector * 100f;
+		
+		if (Game.IsEditorTest) {
+			Game.DrawLine(worldPos, worldPosEnd, Color.Red);
+		}
+		
+		// RayCastInput offers some filtering capabilities, for now just filter on everything with a set CategoryBit (effectively ignoring background objects).
+		RayCastInput rci = new RayCastInput() { IncludeOverlap = true, MaskBits = 0xFFFF, FilterOnMaskBits = true };
+		// You can also filter on specific types. If you only want to raycast players you would add the IPlayer type to the Types array property: rci.Types = new Type[1] { typeof(IPlayer) };
+		RayCastResult[] results = Game.RayCast(worldPos, worldPosEnd, rci);
+		foreach(RayCastResult result in results)	{
+		
+			if (Game.IsEditorTest) {
+				Game.DrawCircle(result.Position, 1f, Color.Yellow);
+				Game.DrawLine(result.Position, result.Position + result.Normal * 5f, Color.Yellow);
+				Game.DrawArea(result.HitObject.GetAABB(), Color.Yellow);
+				Game.DrawText(result.HitObject.UniqueID.ToString(), result.Position, Color.Yellow);
+			}
+			
+			// Destroy nearby glass that the player is looking at
+			if (result.Fraction &lt; 0.3f &amp;&amp; result.HitObject.Name.IndexOf("glass", StringComparison.OrdinalIgnoreCase) &gt;= 0) {
+				result.HitObject.Destroy();
+			}
+			
+		}
+	}
+
+}
+</code></pre></div>
+
+To perform a HitTest on any IObject simply use the bool IObject.HitTest(Vector2 position) function. You can also perform RayCasts on individual IObjects.
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>IObject obj = ... // any IObject instance
+
+if (obj.HitTest(Vector2.Zero)) {
+	// Object overlaps the center of the world
+}
+Vector2 pA = Vector2.Zero;
+Vector2 pB = Vector2.UnitX * 100f;
+if (obj.RayCast(pA, pB, true).Hit) {
+	// Object hit between pA and pB
+}
+
+</code></pre></div>
+</div>
+
+</body>
+</html>

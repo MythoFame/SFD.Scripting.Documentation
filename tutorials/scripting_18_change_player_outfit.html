@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 18 - Change player outfit</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 18 - Change player outfit</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to randomize a player's outfit when pressing a button.<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>static Random RND = new Random();
+
+public void ButtonPressed(TriggerArgs args)
+{
+	if (args.Sender is IPlayer) 
+	{
+		IPlayer plr = (IPlayer)args.Sender;
+		IProfile profile = plr.GetProfile();
+		profile.ChestUnder = GetRandomItem(Game.GetClothingItemNamesHands(profile.Gender));
+		profile.Legs = GetRandomItem(Game.GetClothingItemNamesLegs(profile.Gender));
+		profile.Waist = GetRandomItem(Game.GetClothingItemNamesWaist(profile.Gender));
+		profile.Feet = GetRandomItem(Game.GetClothingItemNamesFeet(profile.Gender));
+		profile.ChestOver = GetRandomItem(Game.GetClothingItemNamesChestOver(profile.Gender));
+		profile.Accessory = GetRandomItem(Game.GetClothingItemNamesAccessory(profile.Gender));
+		profile.Hands = GetRandomItem(Game.GetClothingItemNamesHands(profile.Gender));
+		profile.Head = GetRandomItem(Game.GetClothingItemNamesHead(profile.Gender));
+		plr.SetProfile(profile);
+	}
+}
+
+public IProfileClothingItem GetRandomItem(string[] items)
+{
+	// a 20 % chance for nothing
+	if (RND.NextDouble() &lt; 0.2f || items.Length == 0)
+	{
+		return null;
+	}
+	string itemName = items[RND.Next(0, items.Length)];
+	string colorPalette = Game.GetClothingItemColorPaletteName(itemName);
+	ColorPalette cp = Game.GetColorPalette(colorPalette);
+	string colorA = "", colorB = "", colorC = "";
+	if (cp != null) {
+		colorA = (cp.PrimaryColorPackages != null &amp;&amp; cp.PrimaryColorPackages.Length &gt; 0 ? cp.PrimaryColorPackages[RND.Next(0, cp.PrimaryColorPackages.Length)] : "");
+		colorB = (cp.SecondaryColorPackages != null &amp;&amp; cp.SecondaryColorPackages.Length &gt; 0 ? cp.SecondaryColorPackages[RND.Next(0, cp.SecondaryColorPackages.Length)] : "");
+		colorC = (cp.TertiaryColorPackages != null &amp;&amp; cp.TertiaryColorPackages.Length &gt; 0 ? cp.TertiaryColorPackages[RND.Next(0, cp.TertiaryColorPackages.Length)] : "");
+	}
+	return new IProfileClothingItem(itemName, colorA, colorB, colorC);
+}
+</code></pre></div>
+
+<br>
+You can also get a profile directly from an IObjectPlayerProfileInfo tile in your map.
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>		IObjectPlayerProfileInfo prof = Game.GetObject&lt;IObjectPlayerProfileInfo&gt;("ProfileA");
+		if (prof != null) {
+			plr.SetProfile(prof.GetProfile());
+		}
+
+</code></pre></div></div>
+
+</body>
+</html>

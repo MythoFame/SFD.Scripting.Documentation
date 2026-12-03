@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 16 - Fire</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 16 - Fire</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to read and remove fire.<br>
+<br>
+This is a limited instruction set. All you can do is to read a limited set of data from current fire nodes and remove individual fire nodes in the game. The fire system is old and this is what can easily be done in the API without refactoring a huge set of code.<br>
+<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example how to create a "no-fire zone" around the middle of the map
+public void OnStartup()
+{
+	Events.UpdateCallback.Start(OnUpdate, 0);
+}
+	
+public void OnUpdate(float ms)
+{	
+	// No fire zone
+	Area area = new Area(new Vector2(-32f, -32f), new Vector2(32f, 32f));
+	
+	Game.DrawArea(area, Color.Yellow);
+
+	FireNode[] fireNodes = Game.GetFireNodes(area);
+	foreach(FireNode fireNode in fireNodes)
+	{
+		if (fireNode.AttachedToObjectID != 0)
+		{
+			Game.EndFireNode(fireNode.InstanceID);
+		}
+	}
+	foreach(IObject obj in Game.GetBurningObjects())
+	{
+		if (area.Contains(obj.GetWorldPosition()))
+		{
+			obj.ClearFire();
+		}
+	}
+}
+</code></pre></div>
+</div>
+
+</body>
+</html>

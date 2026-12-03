@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 09 - Listening on player damage</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 09 - Listening on player damage</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to listen on player damage events.
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example script to read player damage 
+public void OnStartup()
+{
+	Game.Events.StartPlayerDeathCallback(OnPlayerDeath);
+	Game.Events.StartPlayerDamageCallback(OnPlayerDamage);
+}
+
+public void OnPlayerDamage(IPlayer player, PlayerDamageArgs args)
+{
+	if (args.DamageType == PlayerDamageEventType.Melee &amp;&amp; args.SourceID != 0) {
+		IPlayer hitBy = Game.GetPlayer(args.SourceID);
+		Game.WriteToConsole(string.Format("Player {0} took {1} melee damage from player {2}", player.UniqueID, args.Damage, hitBy.UniqueID));
+	} else {
+		Game.WriteToConsole(string.Format("Player {0} took {1} {2} damage", player.UniqueID, args.Damage, args.DamageType));
+	}
+}
+
+public void OnPlayerDeath(IPlayer player, PlayerDeathArgs args)
+{
+	// player just died or was removed (or both if falling outside the map while alive or gibbed while alive).
+	if (args.Killed) {
+		Game.WriteToConsole(string.Format("Player {0} died", player.UniqueID));
+	}
+	if (args.Removed) {
+		Game.WriteToConsole(string.Format("Player {0} removed", player.UniqueID));
+	}
+}
+</code></pre></div>
+</div>
+
+</body>
+</html>

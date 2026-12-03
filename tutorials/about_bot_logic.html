@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>About bot logic</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content">
+<strong class="text-strong"><span style="font-size:150%;line-height:116%">About bot logic</span></strong><br>
+
+With a carefully crafted path grid where you promise the bots where they can navigate and how they should navigate you can make the bots operational in your map.<br>
+<br>
+<br>
+Bots in SFD all share the same resources (CPU) so a few design principles are in use to reduce the overall CPU usage from frame to frame:<br>
+
+<ul>
+
+<li> Only use ray tracing (in box2D) when required.</li>
+
+<li> A path grid is used to tell bots how they can navigate the world.</li>
+
+<li> A shared round-robin system is used for heavy calculations.</li>
+
+<li> Assumptions are used in certain situations to avoid using ray tracing.</li>
+
+</ul>
+
+<br>
+Everything shares the same round-robin system to update heavy calculations. As of now bots use it for various actions and the path grid uses it for dynamic nodes.<br>
+Bots use this to figuring out their destination and goal and calculate a path through the path grid. Some calculations are cached for some time before being updated again if possible.<br>
+<br>
+Because of the shared round-robin system and cache times the bots might not do anything at times when there's a lot going on. This can be made clear if spawning a lot of bots that all should navigate to a specific target, they start moving one after another.<br>
+<br>
+Each player instance do have an update routine each frame to comply with all the basic rules of the game. It's also in this update the bot will navigate along any calculated path they have been given or other instructions.<br>
+<br>
+Bots perform actions in the game by pressing virtual keys on a virtual keyboard in their logic. You are also pressing virtual keys on a virtual keyboard, they are just mapped to a physical medium - like a real keyboard or gamepad. Player commands also result in virtual keys being pressed. We have designed it like this to prevent bots from being able to do things you can't, and vice versa. Whatever the bots can do, so can you!<br>
+<br>
+That's a quick overview.</div>
+
+</body>
+</html>

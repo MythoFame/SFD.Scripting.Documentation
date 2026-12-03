@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Debugging a script for SFD in Visual Studio</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content">
+<strong class="text-strong"><span style="font-size:150%;line-height:116%">Debugging a script for SFD in Visual Studio</span></strong><br>
+If you have Visual Studio installed you can debug scripts written in Superfighters Deluxe directly through the IDE with breakpoints.<br>
+This is done by pointing to the Visual Studio 'devenv.exe' in your 'config.ini' file for SFD with key 'DEVENV' and value as full path to the devenv.exe to Visual Studio. Example:<br>
+DEVENV=C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\IDE\devenv.exe<br>
+<br>
+Then you need to start and attach Visual Studio to the Superfighters Deluxe process. This will let SFD know that there's a debugger attached and ready to be used. 
+<br>1: Start 'Superfighters Deluxe.exe' 
+<br>2: Start Visual Studio 
+<br>3: Attach debugger to 'Superfighters Deluxe.exe'.<br>
+<br>4: Start a map running your script via the Map Editor.
+<br>
+If 'DEVENV' key is configured, Visual Studio started and attached to SFD the map editor will generate a full .cs source file each time you test run a map. This file will be opened in Visual Studio. Once the file has been opened you can set breakpoints and inspect your private values as you test your map.<br>
+<br>
+To set breakpoints in any early code (like in 'OnStartup()' function) you can insert System.Diagnostics.Debugger.Break();<br>
+This is required because the .cs file is re-generated every time you start the map, making previous breakpoints invalid. In order to debug 'OnStartup()' you have to signal any attached debugger with the System.Diagnostics.Debugger.Break(); call.
+<br>
+A few limitations apply. <br>
+- You can not edit and continue execution (hot reload).<br>
+- You will not be able to inspect any proxy objects (any classes from the ScriptAPI) you may hold as references. Workaround involves first reading any values to private variables in your script and then inspecting those.<br>
+<br>
+This will hopefully help some of you create even better scripts.<br>
+<br>
+Good luck!</div>
+
+</body>
+</html>

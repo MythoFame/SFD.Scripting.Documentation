@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 11 - Listening on object creation, damage and termination</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 11 - Listening on object creation, damage and termination</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to listen on objects being created, damaged and terminated.<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example script to listen on objects created, damaged and terminated.
+public void OnStartup()
+{
+	Game.Events.StartObjectCreatedCallback(OnObjectCreated);
+	Game.Events.StartObjectDamageCallback(OnObjectDamage);
+	Game.Events.StartObjectTerminatedCallback(OnObjectTerminated);
+
+}
+
+public void OnObjectCreated(IObject[] objs) {
+	foreach(IObject obj in objs) {
+		Game.WriteToConsole(string.Format("Object {0} ({1}) created", obj.UniqueID, obj.Name));
+	}
+}
+
+
+public void OnObjectDamage(IObject obj, ObjectDamageArgs args) {
+	// object took damage
+	if (args.DamageType != ObjectDamageType.Fire) {
+		if (args.SourceID != 0) {
+			Game.WriteToConsole(string.Format("Object {0} took {1} {2} damage from {3} {4}", obj.UniqueID, args.Damage, args.DamageType, (args.IsPlayer ? "player" : "object"), args.SourceID));
+		} else {
+			Game.WriteToConsole(string.Format("Object {0} took {1} {2} damage", obj.UniqueID, args.Damage, args.DamageType));
+		}
+	}
+}
+
+public void OnObjectTerminated(IObject[] objs) {
+	// objects terminated. Note: This is run just before the object is about to be destroyed or removed. To see if it was destroyed, check the IObject.DestructionInitiated property.
+	foreach(IObject obj in objs) {
+		Game.WriteToConsole(string.Format("Object {0} was {1}", obj.UniqueID, (obj.DestructionInitiated ? "destroyed" : "removed")));
+	}
+ }
+</code></pre></div>
+</div>
+
+</body>
+</html>

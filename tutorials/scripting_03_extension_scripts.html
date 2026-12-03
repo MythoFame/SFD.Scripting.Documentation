@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 03 - Extension scripts and lifecycle</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 03 - Extension scripts</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#. You should be able to declare variables, write your own functions and classes, you should know about inheritance and derived classes and know how to cast objects.<br>
+<br>
+This part will illustrate how to create an extension script and use it in your game.<br>
+<br>
+<br>
+<strong class="text-strong"><span style="font-size:150%;line-height:116%">Try it yourself: </span></strong><br>
+Let's create an extension script to show the principle and load in into an existing game.<br>
+<br>
+1: The script itself:<br>
+We will create a script that will create a TimerTrigger, set it up to tick each 300 ms and call an update method which will check some player is standing still in the same place for too long. If so a mine will spawn at the feet of the player.<br>
+You can construct this script in an empty map to check that it compiles and runs as it should.<br>
+
+<pre class="nfo">// CampingMines by Gurt.
+// Create mines at the feet of any stale/non-moving player after a certain delay.
+
+// OnStartup is run when the script starts running.
+public void OnStartup()
+{
+    Game.Events.StartUpdateCallback(CheckStalePlayers, 300); // Update stale players and see what they are doing now-and-then every 300ms
+}
+
+public void CheckStalePlayers(float ms)
+{
+    // Don't spawn mines the first 7 seconds during startup
+    if (Game.TotalElapsedGameTime &lt; 7000)
+    {
+        return;
+    }
+    // for each ALIVE player
+    IPlayer[] players = Game.GetPlayers();
+    foreach (IPlayer player in players)
+    {
+        if (!player.IsDead && !player.IsRemoved) // failsafe
+        {
+            PlayerMineTracker tracker = GetPlayerMineTracker(player);
+            tracker.Update();
+        }
+    }
+}
+
+private Dictionary&lt;int, PlayerMineTracker&gt; m_mineTrackers = new Dictionary&lt;int, PlayerMineTracker&gt;();
+
+private PlayerMineTracker GetPlayerMineTracker(IPlayer player)
+{
+    PlayerMineTracker playerMineTracker = null;
+    if (!m_mineTrackers.TryGetValue(player.UniqueID, out playerMineTracker))
+    {
+        playerMineTracker = new PlayerMineTracker(player);
+        m_mineTrackers.Add(player.UniqueID, playerMineTracker);
+    }
+    return playerMineTracker;
+}
+
+private class PlayerMineTracker
+{
+    private const float MOVE_DISTANCE_TRESHOLD = 10f;
+    private const float SPAWN_MINE_TIME_MS = 3000f;
+
+    private float m_lastMoveTime = 0f;
+    private Vector2 m_lastPlayerMovePosition = Vector2.Zero;
+    private IPlayer m_player;
+
+    public PlayerMineTracker(IPlayer player)
+    {
+        m_player = player;
+        m_lastMoveTime = Game.TotalElapsedGameTime;
+        m_lastPlayerMovePosition = player.GetWorldPosition();
+    }
+
+    public void Update()
+    {
+        Vector2 currentWorldPosition = m_player.GetWorldPosition();
+        if (InSamePosition(currentWorldPosition))
+        {
+            if (Game.TotalElapsedGameTime - m_lastMoveTime &gt; SPAWN_MINE_TIME_MS)
+            {
+                SpawnMine();
+                // reset variables to prepare for next mine to spawn
+                m_lastMoveTime = Game.TotalElapsedGameTime;
+                m_lastPlayerMovePosition = currentWorldPosition;
+            }
+        }
+        else
+        {
+            m_lastMoveTime = Game.TotalElapsedGameTime;
+            m_lastPlayerMovePosition = currentWorldPosition;
+        }
+    }
+    
+    // Checks if the player is within bounds of m_lastPlayerMovePosition
+    private bool InSamePosition(Vector2 newPosition)
+    {
+        return (m_lastPlayerMovePosition - newPosition).Length() &lt; MOVE_DISTANCE_TRESHOLD;
+    }
+
+    // Spawns a new mine at the player's feet
+    public void SpawnMine()
+    {
+        if (!m_player.IsDead && !m_player.IsRemoved) // failsafe
+        {
+            Game.CreateObject("WPNMINETHROWN", m_player.GetWorldPosition());
+        }
+    }
+}</pre>
+
+<h3>Create as an Extension Script</h3>
+</br>* To create a script package
+</br>* 1: Open the Map Editor
+</br>* 2: Create a new extension script file by pressing 'File', 'New Extension Script'.
+</br>* 3: Create your code in the script editor.
+</br>* 4: Save the extension script.
+</br>
+</br><h3>Creating as a raw text file (legacy method)</h3>
+</br>Browse to your Superfighters Deluxe folder in Documents
+</br>Default path: C:\Users\[USER]\Documents\Superfighters Deluxe\
+</br>Create a new folder called "Scripts" (if it doesn't exist)
+</br>Create a new text file named "CampingMines.txt" in this folder
+</br>Paste the above code into the file and save it.
+</br>
+</br><h3>Running the Extension Script</h3>
+</br>Select the script to run from host options.
+</br>
+</br>To start the script during a game, use the chat and type:
+</br>/STARTSCRIPT CampingMines
+</br>To stop the script, type:
+</br>/STOPSCRIPT CampingMines
+</br>
+</br>Note: The script name must match the filename (without .txt extension) if saved as a textfile.
+</br>
+</br><h3>Important Notes</h3>
+</br>You can load multiple extension scripts simultaneously.
+</br>All active scripts share the same game environment.
+</br>Scripts may interfere with each other if they modify the same objects.
+</br>Players will see loaded script names when matches restart.<br>
+</br>
+<strong class="text-strong"><span style="font-size:150%;line-height:116%">Script Lifecycle Events</span></strong><br>
+<pre class="nfo">
+public void OnStartup()
+ {
+    // The game will always call the following method "public void OnStartup()" during a map start (or script activates). 
+    // No triggers required. This is run before triggers that activate on startup (and before OnStartup triggers).
+    Game.ShowPopupMessage("OnStartup is run when the map or script is started.");
+  
+    // This is the recommended place to hook up any events. To register an update loop:
+    Game.Events.StartUpdateCallback(OnUpdate, 0);
+	// For more available events, explore the ScriptAPI documentation for more information.
+ }
+ 
+ public void OnUpdate(float elapsed) 
+ {
+    // Update loop (must be enabled in the OnStartup() function or AfterStartup() function).
+	
+ }
+ 
+ public void AfterStartup()
+ {
+    // The game will always call the following method "public void AfterStartup()" after a map start (or script activates). 
+    // No triggers required. This is run after triggers that activate on startup (and after OnStartup triggers).
+    
+ }
+ 
+ public void OnShutdown()
+ {
+    // The game will always call the following method "public void OnShutdown()" before a map restart (or script deactivates). 
+    // Perform some cleanup here or store some final information to Game.Data/Game.LocalStorage/Game.SessionStorage if needed.
+    
+ }
+</pre>
+</br>
+</br>
+</body>
+</html>

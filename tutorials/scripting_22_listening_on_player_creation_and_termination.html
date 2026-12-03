@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 22 - Listening on player creation and termination</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 22 - Listening on player creation and termination</h2><br>
+Scripting in SFD assumes you have a fair knowledge of C#.
+<br>
+<br>
+The following code demonstrates how to listen on player creation (when a player is created) and termination (when a player is killed/destroyed/removed).
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>Events.PlayerCreatedCallback m_playerCreatedCallback = null;
+Events.ObjectTerminatedCallback m_objectTerminatedEvent = null;
+
+public void OnStartup() {
+  foreach(IPlayer player in Game.GetPlayers()) {
+    Game.WriteToConsole(string.Format("Player {0} ({1}) was created at startup.", player.UniqueID, player.Name));
+  }
+
+  m_playerCreatedCallback = Game.Events.StartPlayerCreatedCallback(OnPlayerCreated);
+  m_objectTerminatedEvent = Game.Events.StartObjectTerminatedCallback(OnObjectTerminated);
+}
+
+public void OnPlayerCreated(IPlayer[] players) {
+  foreach(IPlayer player in players) {
+    Game.WriteToConsole(string.Format("Player {0} ({1}) was created post startup.", player.UniqueID, player.Name));
+  }
+}
+
+public void OnObjectTerminated(IObject[] objs) {
+  foreach(IObject obj in objs) {
+    IPlayer player = Game.GetPlayer(obj.UniqueID);
+    if (player == null)
+	    continue;
+
+    Game.WriteToConsole(string.Format("Player {0} ({1}) was terminated.", player.UniqueID, player.Name));
+  }
+}
+</code></pre></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 02 - Spawning objects</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 02 - Spawning objects</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#. You should be able to declare variables, write your own functions and classes, you should know about inheritance and derived classes and know how to cast objects.<br>
+<br>
+This part will illustrate how to create and manipulate objects through code.<br>
+<br>
+<br>
+<span style="font-size:150%;line-height:116%"><strong class="text-strong">Try it yourself: </strong></span><br>
+Let's create a button that will spawn a barrel in the centre of the map when pressed.<br>
+<br>
+1: Create a new map with a player spawn and some ground to walk on below the centre of the map.<br>
+<br>
+2: Place a Button00 in the map. <br>
+<br>
+3: For the "Script Method" property for Button00 type in "MyButtonPressed".<br>
+<br>
+4: Open the script editor and type the following:
+<pre class="nfo">public void MyButtonPressed(TriggerArgs args)
+{
+	Game.CreateObject("Barrel00", Vector2.Zero, 0f);
+}</pre>
+
+Note: Barrel00 is the tile's name as seen in the tile-list in the editor.<br>
+<br>
+5: Test run the map. A barrel will now be spawned in the centre of the map each time you press the button.<br>
+<br>
+Let's change the code so a crate will spawn 80 world units above the button instead.<br>
+6: Open the script editor and type the following instead (comments not mandatory to include):
+<pre class="nfo">public void MyButtonPressed(TriggerArgs args)
+{
+	Vector2 worldPosition = Vector2.Zero;
+	if ((args.Caller != null) &amp;&amp; (args.Caller is IObject)) // failsafe
+	{
+		IObject myButton = (IObject)args.Caller; // caller is the button in this case
+		worldPosition = myButton.GetWorldPosition() + new Vector2(0f, 80f);
+	}
+	Game.CreateObject("Crate00", worldPosition, 0f);
+}</pre>
+
+7: Test run the map. Crate00 will spawn 80 world units above the button each time it's pressed.<br>
+<br>
+Let's change the code so each spawned crate will spawn a little further away from the button and let's destroy all spawned creates each fifth time pressed.<br>
+<br>
+8: Open the script editor and type the following instead (comments not mandatory to include):<br>
+
+<pre class="nfo">int buttonPressCount = 0;
+public void MyButtonPressed(TriggerArgs args)
+{
+	buttonPressCount ++;
+	if (buttonPressCount &lt;= 4)
+	{
+		// keep spawning crates
+		Vector2 worldPosition = Vector2.Zero;
+		if ((args.Caller != null) &amp;&amp; (args.Caller is IObject)) // failsafe
+		{
+			IObject myButton = (IObject)args.Caller; // caller is the button in this case
+			worldPosition = myButton.GetWorldPosition() + new Vector2(buttonPressCount * 20, 80f);
+		}
+		IObject createdObject = Game.CreateObject("Crate00", worldPosition, 0f);
+		createdObject.CustomId = "MyCrate"; // the customId will be used to be able to keep track on the crates
+	} 
+	else 
+	{
+		// Destroy all spawned objects with CustomId "MyCrate" and reset buttonPressCount 
+		IObject[] myCrates = Game.GetObjectsByCustomId("MyCrate"); // returns an IObject array containing all objects with CustomId "MyCrate"
+		for (int i = 0; i &lt; myCrates.Length; i ++) // iterate over all objects and destroy them
+		{
+			myCrates<em class="text-italics">.Destroy();
+		}
+		buttonPressCount = 0;
+	}
+}</em></pre><em class="text-italics"><br>
+<br>
+9: Test run the map. Press the button 4 times and 4 crates will spawn. Press the button a fifth time and all crates will be destroyed.</em></div>
+
+</body>
+</html>

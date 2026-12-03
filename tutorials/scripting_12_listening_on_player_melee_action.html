@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 12 - Listening on player melee action</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 12 - Listening on player melee action</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to listen on player melee action events.<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>public void OnStartup()
+{
+	Game.Events.StartPlayerMeleeActionCallback(OnPlayerMeleeAction);
+}
+
+ public void OnPlayerMeleeAction(IPlayer player, PlayerMeleeHitArg[] args) {
+	// player performed a melee action. args contains all hit objects (if any).
+	Game.WriteToConsole(string.Format("Player {0} hit {1} objects during melee {2}", player.UniqueID, args.Length, (player.IsKicking ? "kick" : "attack") ));
+	foreach(PlayerMeleeHitArg arg in args) {
+		Game.WriteToConsole(string.Format("Player {0} hit object {1} for {2} damage", player.UniqueID, arg.HitObject.UniqueID, arg.HitDamage));
+	}
+ }
+</code></pre></div>
+</div>
+
+</body>
+</html>

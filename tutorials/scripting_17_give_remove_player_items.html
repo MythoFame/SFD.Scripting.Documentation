@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 17 - Give/Remove player items</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 17 - Give/Remove player items</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to give a pistol and remove any katana from a player when the player push a button:
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>public void ButtonPressed(TriggerArgs args)
+{
+	if (args.Sender is IPlayer) 
+	{
+		IPlayer plr = (IPlayer)args.Sender;
+		if (plr.CurrentMeleeWeapon.WeaponItem == WeaponItem.KATANA) 
+		{
+			plr.RemoveWeaponItemType(WeaponItemType.Melee);
+		}
+		plr.GiveWeaponItem(WeaponItem.PISTOL);
+	}
+}
+</code></pre></div></div>
+
+</body>
+</html>

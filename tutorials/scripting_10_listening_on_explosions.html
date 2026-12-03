@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 10 - Listening on explosions</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 10 - Listening on explosions</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to listen on triggered explosions.<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>Events.ExplosionHitCallback m_explosionHitEvent = null;
+         
+ public void OnStartup() {
+	m_explosionHitEvent = Game.Events.StartExplosionHitCallback(OnExplosionHit);
+ }
+ public void OnExplosionHit(ExplosionData explosion, ExplosionHitArg[] args) {
+	// explosion triggered
+	for(int i = 0; i &lt; args.Length; i ++) {
+	   switch (args[i].HitType) {
+		case ExplosionHitType.Damage:
+			Game.WriteToConsole(string.Format("Explosion {0} hit {1} {2} for {3} damage", explosion.InstanceID, (args[i].IsPlayer ? "player" : "object"), args[i].ObjectID, args[i].Damage));
+			break;
+		case ExplosionHitType.Shockwave:
+			Game.WriteToConsole(string.Format("Explosion {0} pushed {1} {2}", explosion.InstanceID, (args[i].IsPlayer ? "player" : "object"), args[i].ObjectID));
+			break;
+		case ExplosionHitType.None:
+			Game.WriteToConsole(string.Format("Explosion {0} overlapped {1} {2}", explosion.InstanceID, (args[i].IsPlayer ? "player" : "object"), args[i].ObjectID));
+			break;
+	   }
+	}
+ }
+ </code></pre></div>
+ <br>
+Note: If you only want to listen on player damage you could use the PlayerDamageCallback event instead.<br>
+ </div>
+
+</body>
+</html>

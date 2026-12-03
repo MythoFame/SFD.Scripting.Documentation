@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 13 - Visual debugging</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 13 - Visual debugging</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to draw lines, circles and areas for debugging information on the next drawn frame while testing your map in the map editor. This debug information only works while testing your map in the map editor! It also requires you to enable "Show Script Debug Information" in the map debug options meny (F7).<br>
+<br>
+The visual debug information is cleared after the next drawn frame so if you want to constantly monitor some information you need to keep drawing it in an update loop.<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>public void OnStartup()
+{
+	if (Game.IsEditorTest) {
+		Game.Events.StartUpdateCallback(DrawDebugOnUpdate, 0);
+	}
+}
+
+public void DrawDebugOnUpdate(float ms)
+{
+	Game.DrawLine(Vector2.Zero, Vector2.One * 10f, Color.Red);
+	Game.DrawLine(Vector2.Zero, Vector2.One * -10f, Color.Blue);
+
+	Game.DrawCircle(Vector2.Zero, 1f);
+	Game.DrawCircle(Vector2.Zero, 2f, Color.Yellow);
+	Game.DrawCircle(Vector2.Zero, 4f, Color.Red);
+	Game.DrawCircle(Vector2.One * 10f, 4f, Color.Red);
+	
+	Game.DrawText("ABC", Vector2.Zero, Color.Yellow);
+
+	Game.DrawArea(Game.GetObject("AT").GetAABB(), Color.Yellow);
+}
+</code></pre></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 07 - Storage testbed</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 07 - Storage testbed</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to use the local storage feature.
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>int timesStarted = 0;
+
+public void OnStartup()
+{
+	if (!Game.LocalStorage.TryGetItemInt("timesStarted", out timesStarted)) {
+		timesStarted = 0;
+	}
+	timesStarted += 1;
+	Game.LocalStorage.SetItem("timesStarted", timesStarted);
+	Game.ShowPopupMessage("Times started: " + timesStarted.ToString());
+}
+
+public void OnShutdown()
+{
+    Game.LocalStorage.SetItem("timesEnded", timesStarted);
+}
+</code></pre></div>
+
+There's 3 different types of storages:<br>
+
+<ul>
+<li>Game.LocalStorage - This storage is permanent between server restarts and between different played levels. Data is stored based on the current map/script's file path.</li>
+<li>Game.SessionStorage - This storage is maintained between games for individual level scripts. This is reset when the server changes to a different map or the server restart.</li>
+<li>Game.GetSharedStorage("KEY") - Like local storage but globally shared between scripts based on the specified key. Functional in the 1.3.0 update. Use this if you want to be able to store and read data between different scripts. Beware that any script can manipulate data contained within this storage!</li>
+</ul></div>
+
+</body>
+</html>

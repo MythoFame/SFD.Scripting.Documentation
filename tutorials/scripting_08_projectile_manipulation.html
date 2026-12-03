@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 08 - Projectile manipulation</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 08 - Projectile manipulation</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to manipulate projectiles and listen on projectile hit events.<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example script to manipulate projectiles
+public void OnStartup()
+{
+	Game.Events.StartUpdateCallback(OnUpdate, 0);
+	Game.Events.StartProjectileCreatedCallback(OnProjectileCreated);
+	Game.Events.StartProjectileHitCallback(OnProjectileHit);
+}
+
+public void OnProjectileCreated(IProjectile[] projectiles)
+{
+	// Created projectiles, not yet run their first update cycle.
+	foreach(IProjectile projectile in projectiles) {
+		Game.WriteToConsole(string.Format("Projectile {0} created", projectile.InstanceID));
+	}
+}
+
+public void OnProjectileHit(IProjectile projectile, ProjectileHitArgs args)
+{
+	Game.WriteToConsole(string.Format("Projectile {0} hit {1} {2} for {3} damage", projectile.InstanceID, (args.IsPlayer ? "player" : "object"), args.HitObjectID, args.Damage));
+
+}
+
+public void OnUpdate(float ms)
+{	
+	foreach (IProjectile proj in Game.GetProjectiles())
+	{
+		// lower velocity for bazooka rockets to 300
+		if (proj.ProjectileItem == ProjectileItem.BAZOOKA) 
+		{
+			if (proj.Velocity.Length() &gt; 301f)
+			{
+				proj.Velocity = proj.Direction * 300f;
+			}
+		}
+		// shotguns can only reach 200 world units
+		if (proj.ProjectileItem == ProjectileItem.SHOTGUN || proj.ProjectileItem == ProjectileItem.DARK_SHOTGUN)
+		{
+			if (proj.TotalDistanceTraveled &gt; 200f) 
+			{
+				proj.FlagForRemoval();
+			}
+		}
+		
+		// pistols rounds affected by gravity
+		if (proj.ProjectileItem == ProjectileItem.PISTOL) 
+		{
+			proj.Velocity = new Vector2(proj.Velocity.X, proj.Velocity.Y - 0.3f * ms);
+		}
+
+	}
+}
+
+</code></pre></div>
+
+You can do all kinds of interesting things with projectiles. But changing position and velocity too often and too suddenly can make the projectiles look jittery and buggy on clients if the client have a fluctuating ping (which makes the client-side prediction fail - it can't predict what you want to do in your code). It's just how it is. Keep that in mind when testing your code in the editor vs a public game.<br>
+<br>
+Note: If you only want to listen on player damage you could use the PlayerDamageCallback event instead.<br>
+<br>
+</div>
+
+</body>
+</html>

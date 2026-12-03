@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 21 - Listening on user join and leave</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 21 - Listening on user join and leave</h2><br>
+Scripting in SFD assumes you have a fair knowledge of C#.
+<br>
+<br>
+The following code demonstrates how to listen on user joining and leaving mid-game.<br>
+<br>
+<br>
+You can test these events using 'Test Options' in the map editor while test running your map by selecting/deselecting a player in a slot.<br>
+<br>
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>Events.UserJoinCallback m_userJoinCallback = null;
+Events.UserLeaveCallback m_userLeaveCallback = null;
+
+public void OnStartup() {
+  m_userJoinCallback = Game.Events.StartUserJoinCallback(OnUserJoin);
+  m_userLeaveCallback = Game.Events.StartUserLeaveCallback(OnUserLeave);
+}
+
+public void OnUserJoin(IUser[] users) {
+  foreach(IUser user in users) {
+    Game.WriteToConsole(string.Format("User {0} joined", user.Name));
+  }
+}
+
+public void OnUserLeave(IUser[] users, DisconnectionType type) {
+  foreach(IUser user in users) {
+    Game.WriteToConsole(string.Format("User {0} {1}", user.Name, type.ToString()));
+  }
+}
+</code></pre></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 01 - Getting Started</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 01 - Getting Started</h2><br>
+<br>
+Scripting in SFD allows you to create unique events and actions in your maps. We will expand the SFD Script API as time goes on to allow for even more possibilities.<br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#. You should be able to declare variables, write your own functions and classes, you should know about inheritance and derived classes and know how to cast objects.<br>
+<br>
+All objects in SFD implements the IBase interface which represents an object in the game that can be used in scripts. When working with IBase objects in the script you must cast it as required to either an IObject or IPlayer. The IObject implements a set of base functions for all tiles in the game - for example SetWorldPosition() or Destroy(). If you know that the IObject you're working with is an IObjectElevatorAttachmentJoint you must cast it in order to be able to call the implemented functions in the IObjectElevatorAttachmentJoint - for example SetMotorSpeed().<br>
+<br>
+<br>
+Scripting requires only triggers to get started:<br>
+Triggers are tiles that can be activated to call a method in your script, perform a specific set of actions and then activate other triggers (which in turn can call methods, perform specific actions and activate other triggers). The most basic triggers are the StartupTrigger (activates as soon as the game starts), Button00 (activates when a player push the button) or AreaTrigger (activates when an object or player touches the area).<br>
+<br>
+All triggers have a property which can be filled with the name of the method to run when the trigger is activated (can be left blank) (for example the StartupTrigger have the property "Script Method"). The method in your script must have the following signature:<br>
+
+<pre class="nfo">public void MyMethodName(TriggerArgs args)
+{ 
+	// code
+}</pre>
+
+<br>
+where MyMethodName must match the method typed in the property on the trigger.<br>
+<br>
+The TriggerArgs is a class with the following properties:<br>
+BaseObject Caller<br>
+Gets the trigger object. Can be null.<br>
+<br>
+BaseObject Sender<br>
+Gets the sender object that activated the trigger. Can be null.<br>
+<br>
+bool Handled<br>
+A flag indicating if the event has been handled by user code and if any following events (activating other triggers) should be canceled.<br>
+<br>
+Cast the Caller and/or Sender as required.<br>
+<br>
+Try it yourself:<br>
+1: Create a new map with a player spawn and some ground to walk on.<br>
+<br>
+2: Place a Button00 in the map. <br>
+<br>
+3: For the "Script Method" property for Button00 type in "MyButtonPressed".<br>
+<br>
+4: Open the script editor and type the following:
+<pre class="nfo">public void MyButtonPressed(TriggerArgs args)
+{
+   Game.ShowPopupMessage("I pushed the button");
+}</pre>
+
+5: Compile the script in the script editor using F5 and correct any errors.<br>
+<br>
+6: Test run your map and push the button. You should now see the text "I pushed the button".<br>
+<br>
+Let's show the user's name in the text instead of "I".<br>
+7: Open the script editor again and type the following instead:<br>
+
+<pre class="nfo">public void MyButtonPressed(TriggerArgs args)
+{
+   string text = "I pushed the button";
+   if ((args.Sender != null) &amp;&amp; (args.Sender is IPlayer)) // failsafe
+   {
+      IPlayer pushingButtonPlayer = (IPlayer)args.Sender;
+      text = string.Format("{0} pushed the button", pushingButtonPlayer.Name);
+   }
+   Game.ShowPopupMessage(text);
+}</pre>
+
+<br>
+8: Test run your map and push the button.</div>
+
+</body>
+</html>

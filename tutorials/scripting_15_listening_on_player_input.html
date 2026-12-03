@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Scripting 15 - Listening on player input</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="content"><h2>Scripting 15 - Listening on player input</h2><br>
+<br>
+Scripting in SFD assumes you have a fair knowledge of C#.<br>
+<br>
+The following code demonstrates how to listen on player key input.<br>
+
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example script to listen on player key input
+public void OnStartup()
+{
+	// This registers key input from players as long as the players exist in the game. This will register input from dead and disabled players too (but not removed players)!
+	Game.Events.StartPlayerKeyInputCallback(OnPlayerKeyInput);
+}
+
+public void OnPlayerKeyInput(IPlayer player, VirtualKeyInfo[] keyEvents) 
+{
+	
+	for (int i = 0; i &lt; keyEvents.Length; i ++) 
+	{
+		Game.WriteToConsole(string.Format("Player {0} keyevent: {1}", player.UniqueID, keyEvents[i].ToString()));
+		
+		// Spawn a chair at the player if the player pressed the block button while holding WALK
+		if (keyEvents[i].Event == VirtualKeyEvent.Pressed &amp;&amp; keyEvents[i].Key == VirtualKey.BLOCK &amp;&amp; player.KeyPressed(VirtualKey.WALKING)) 
+		{
+			Game.CreateObject("Chair00", player.GetWorldPosition(), 0f, Vector2.Zero, 0f, player.FacingDirection);
+		}
+		
+		// Example code to move a tile named "ABC" around by 8 units using the movement keys from any player:
+		if (keyEvents[i].Event == VirtualKeyEvent.Pressed) 
+		{
+			Vector2 posChange = Vector2.Zero;
+			switch (keyEvents[i].Key) 
+			{
+				case VirtualKey.AIM_RUN_RIGHT: posChange = Vector2.UnitX; break;
+				case VirtualKey.AIM_RUN_LEFT: posChange = -Vector2.UnitX; break;
+				case VirtualKey.AIM_CLIMB_UP: posChange = Vector2.UnitY; break;
+				case VirtualKey.AIM_CLIMB_DOWN: posChange = -Vector2.UnitY; break;
+			}
+			if (posChange != Vector2.Zero) 
+			{
+				IObject obj = Game.GetObject("ABC");
+				if (obj != null) {
+					obj.SetWorldPosition(obj.GetWorldPosition() + posChange * 8f);
+				}
+			}
+		}
+	}
+}
+</code></pre></div>
+
+To listen on key input you must have a player instance to listen to (a technical limitation from the very first Pre-Alpha of the game).<br>
+If you don't care about the player you could set input mode to ReadOnly for the player and disable the nametags and move the player outside the camera area.
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>	foreach(IPlayer plr in Game.GetPlayers()) 
+	{
+		//plr.SetInputMode(PlayerInputMode.ReadOnly);
+		//plr.SetNametagVisible(false);
+	}
+</code></pre></div>
+
+You can also check pressed keys yourself using the IPlayer.KeyPressed(..) function without using Events.PlayerKeyInputCallback depending on your needs.
+<div class="codebox"><p>Code: </p><pre class="nfo"><code>	IPlayer plr = ...
+	
+	if (plr.KeyPressed(VirtualKey.SPRINT)) 
+	{
+		...
+	}
+	
+</code></pre></div>
+
+<br>
+Note: You can only read the pressed player action key. You can NOT read which physical button was pressed (e.g. if it's a keyboard/gamepad or which button it is). So if you're doing any sort of text prompt always refer to the action (e.g. "Attack", "Kick", "Block") instead of the physical buttons ("A", "F", "P") which are different depending on the user's key bindings.<br>
+<br>
+</div>
+
+</body>
+</html>
