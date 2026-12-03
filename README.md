@@ -6,6 +6,8 @@
 
 Script API and tutorials for Superfighters Deluxe, served as a GitHub Page
 
+[![GitHub deployments](https://img.shields.io/github/deployments/MythoFame/SFD.Scripting.Documentation/github-pages)](https://github.com/MythoFame/SFD.Scripting.Documentation/deployments)
+
 </div>
 
 Both sections are the raw HTML **bundled with the game**:
