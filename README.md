@@ -24,6 +24,9 @@ on every sync. Vendored [`assets/bootstrap.min.css`](assets/bootstrap.min.css)
 (Bootstrap 5.3.9, MIT) styles both with no CDN needed, and vendored
 highlight.js (`assets/highlight.min.js`, GitHub light/dark themes) highlights
 every C# snippet — `just post` tags all `pre.nfo` blocks and injects the loader.
+The Doxygen API keeps its light look by default; `post` appends the committed
+[`assets/doxygen-dark.css`](assets/doxygen-dark.css) overlay to `api/doxygen.css`
+inside a `prefers-color-scheme: dark` block, so dark mode follows the system.
 
 ## 🚀 Updating after a game patch
 

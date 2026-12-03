@@ -2,10 +2,11 @@
 """Post-process synced docs. Run via `just post`; `just sync` always runs this.
 
 Steps (add new normalization here, keep each one idempotent):
-  1. Copy assets/tutorials.css over tutorials/style.css (game markup untouched).
-  2. Normalize permissions (dirs 755, files 644).
-  3. Losslessly optimize PNGs with oxipng (skipped if not installed).
-  4. Tag every C# snippet and inject the vendored highlight.js loader.
+  1. Replace tutorials/style.css with a one-line import of assets/tutorials.css.
+  2. Append assets/doxygen-dark.css to api/doxygen.css (dark-mode overlay).
+  3. Normalize permissions (dirs 755, files 644).
+  4. Losslessly optimize PNGs with oxipng (skipped if not installed).
+  5. Tag every C# snippet and inject the vendored highlight.js loader.
 """
 
 import re
@@ -45,6 +46,14 @@ def optimize_pngs() -> None:
     print(f"optimized PNGs ({len(pngs)} files)")
 
 
+def append_doxygen_theme() -> None:
+    src = ROOT / "assets" / "doxygen-dark.css"
+    dst = API / "doxygen.css"
+    with open(dst, "a") as f:
+        f.write("\n" + src.read_text())
+    print(f"appended dark theme to {dst.relative_to(ROOT)}")
+
+
 def highlight_tutorials() -> None:
     for p in sorted(TUTORIALS.glob("*.html")):
         html = p.read_text()
@@ -75,6 +84,7 @@ def main() -> None:
         if not d.is_dir():
             sys.exit(f"error: missing {d} (run the copy step first)")
     patch_stylesheet()
+    append_doxygen_theme()
     normalize_permissions()
     optimize_pngs()
     highlight_tutorials()

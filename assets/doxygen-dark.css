@@ -1,0 +1,116 @@
+/* SFD dark theme overlay for the Doxygen 1.8.17 Script API output.
+ *
+ * Committed source; tools/post.py appends this file to api/doxygen.css on
+ * every sync (rsync restores the pristine game file first, so this always
+ * applies to a clean base). Light mode stays byte-identical Doxygen default.
+ * Accent matches the rest of the site (#6ea8fe).
+ */
+
+@media (prefers-color-scheme: dark) {
+:root { color-scheme: dark; }
+
+body { background-color: #1b1e22; color: #c9d1d9; }
+
+/* links + headings */
+a { color: #6ea8fe; }
+.contents a:visited { color: #9fb3d8; }
+a.code, a.code:visited, a.line, a.line:visited,
+a.codeRef, a.codeRef:visited, a.lineRef, a.lineRef:visited { color: #79c0ff; }
+a:hover { color: #8bb9fe; }
+a.el { color: #6ea8fe; }
+h1.groupheader, h3.groupheader { color: #e6edf3; }
+h2.groupheader { color: #e6edf3; border-bottom-color: #3d444d; }
+.title { color: #e6edf3; }
+hr { border-top-color: #3d444d; }
+
+/* title area + page header */
+#titlearea { background-color: #16181d; border-bottom-color: #3d444d; }
+div.header { background: none; background-color: #16181d; border-bottom-color: #3d444d; }
+
+/* top tab bar (SmartMenus, see tabs.css) */
+.sm-dox { background-image: none; background-color: #16181d; }
+.sm-dox a, .sm-dox a:focus, .sm-dox a:active { background-image: none; color: #c9d1d9; text-shadow: none; }
+.sm-dox a span.sub-arrow { border-color: #8b949e transparent transparent transparent; }
+.sm-dox a.current { color: #ff7b72; }
+.sm-dox ul { background: #21262d; border-color: #3d444d; }
+.sm-dox ul a { background-color: #21262d; color: #c9d1d9; }
+.sm-dox > li > ul:before { border-color: transparent transparent #3d444d transparent; }
+.sm-dox > li > ul:after { border-color: transparent transparent #21262d transparent; }
+.sm-dox ul a span.sub-arrow { border-color: transparent transparent transparent #8b949e; }
+
+/* side nav tree */
+#nav-tree { background: none; background-color: #16181d; }
+#nav-tree a { color: #c9d1d9; }
+#nav-tree .selected { background-image: none; background-color: #1f6feb; }
+#nav-tree .selected a { color: #fff; }
+.ui-resizable-e { background-image: none; background-color: #3d444d; }
+#nav-sync img { filter: invert(1); }
+
+/* breadcrumbs + summary */
+.navpath ul { background: none; background-color: #16181d; border-color: #3d444d; color: #8b949e; }
+.navpath li { background-image: none; color: #c9d1d9; }
+.navpath li.navelem a { color: #6ea8fe; text-shadow: none; }
+.navpath li.footer { color: #8b949e; }
+
+/* member tables */
+.mdescLeft, .mdescRight, .memItemLeft, .memItemRight,
+.memTemplItemLeft, .memTemplItemRight, .memTemplParams { background-color: #16181d; }
+.mdescRight { color: #8b949e; }
+.memSeparator { border-bottom-color: #3d444d; }
+.memTemplParams { color: #8b949e; }
+tr.memlist { background-color: #16181d; }
+td.indexkey, td.indexvalue { background-color: #21262d; border-color: #3d444d; }
+.directory tr.even { background-color: #16181d; }
+.directory td.desc { border-left-color: rgba(255, 255, 255, 0.08); }
+.directory .levels span { color: #8b949e; }
+.arrow { color: #8b949e; }
+.icon { background-color: #1f6feb; }
+
+/* member detail cards */
+.memtitle { background: none; background-color: #21262d; border-color: #3d444d; }
+.memproto, dl.reflist dt { background-color: #21262d; border-color: #3d444d; color: #e6edf3; text-shadow: none; box-shadow: none; }
+.memdoc, dl.reflist dd { background: none; background-color: #1b1e22; border-color: #3d444d; box-shadow: none; }
+.memtemplate { color: #8b949e; }
+.memnav { background-color: #21262d; border-color: #3d444d; }
+.paramname { color: #ffa657; }
+span.mlabel { background-color: #1f6feb; border-color: #1f6feb; }
+table.fieldtable { border-color: #3d444d; box-shadow: none; }
+.fieldtable th { background: none; background-color: #21262d; color: #e6edf3; border-bottom-color: #3d444d; }
+.fieldtable td.fieldtype, .fieldtable td.fieldname { border-right-color: #3d444d; border-bottom-color: #3d444d; }
+.fieldtable td.fielddoc { border-bottom-color: #3d444d; }
+table.doxtable td, table.doxtable th,
+table.markdownTable td, table.markdownTable th { border-color: #3d444d; }
+
+/* code fragments */
+pre.fragment, div.fragment { background-color: #0d1117; border-color: #3d444d; color: #e6edf3; }
+span.lineno { background-color: #21262d; border-right-color: #3d444d; }
+span.lineno a { background-color: transparent; }
+span.keyword { color: #ff7b72; }
+span.keywordtype { color: #ffa657; }
+span.keywordflow { color: #ff7b72; }
+span.comment { color: #8b949e; }
+span.preprocessor { color: #79c0ff; }
+span.stringliteral { color: #a5d6ff; }
+span.charliteral { color: #a5d6ff; }
+span.vhdldigit { color: #79c0ff; }
+span.vhdlchar { color: #a5d6ff; }
+span.vhdlkeyword { color: #ff7b72; }
+span.vhdllogic { color: #ffa657; }
+
+/* misc */
+div.toc { background-color: #16181d; border-color: #3d444d; }
+div.toc h3 { color: #8b949e; }
+blockquote { background-color: #16181d; border-left-color: #6ea8fe; }
+address { color: #8b949e; }
+#powerTip { background-color: #21262d; border-color: #3d444d; color: #e6edf3; }
+#powerTip div.ttdoc { color: #8b949e; }
+#powerTip div.ttdeci { color: #7ee787; }
+#powerTip.n:after, #powerTip.ne:after, #powerTip.nw:after { border-top-color: #21262d; }
+#powerTip.s:after, #powerTip.se:after, #powerTip.sw:after { border-bottom-color: #21262d; }
+#powerTip.e:after { border-left-color: #21262d; }
+#powerTip.w:after { border-right-color: #21262d; }
+
+/* white-background diagrams: frame them so they look intentional */
+.contents .dyncontent img, .contents .image img { background: #fff; padding: 8px; border-radius: 6px; }
+
+}
