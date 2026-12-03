@@ -39,6 +39,12 @@ post:
     find ./api ./tutorials -type d -exec chmod 755 {} +
     find ./api ./tutorials -type f -exec chmod 644 {} +
     echo "normalized permissions (dirs 755, files 644)"
+    if command -v oxipng >/dev/null; then
+      find ./api ./tutorials -name '*.png' -print0 | xargs -0 -r oxipng -o 4 --strip safe --quiet
+      echo "optimized PNGs ($(find ./api ./tutorials -name '*.png' | wc -l) files)"
+    else
+      echo "warning: oxipng not installed, skipping PNG optimization"
+    fi
 
 # Copy Doxygen Script API (api-src/) into ./api/. Mirrors exactly; stale files are removed.
 _copy-api:
