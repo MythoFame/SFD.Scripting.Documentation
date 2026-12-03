@@ -34,6 +34,26 @@ sync-tutorials:
 # Sync both docs. Run on dev, preview, then merge to master to publish.
 sync: sync-api sync-tutorials
 
+# Go to dev, sync both docs, and commit api/ + tutorials/ if anything changed.
+# Usage: just sync-commit v=1.2.3  (v is optional, used in the commit message)
+sync-commit v="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    git checkout -q dev
+    just sync
+    git add api tutorials
+    if git diff --cached --quiet -- api tutorials; then
+      echo "no doc changes, nothing to commit"
+      exit 0
+    fi
+    if [ -n "{{ v }}" ]; then
+      msg="docs: sync with game version {{ v }}"
+    else
+      msg="docs: sync bundled script docs"
+    fi
+    git commit -m "$msg" -- api tutorials
+    echo "committed on dev; publish with: git checkout master && git merge dev && git push"
+
 # Serve this folder locally for preview (landing + both docs).
 serve port="8000":
     python3 -m http.server {{ port }}
