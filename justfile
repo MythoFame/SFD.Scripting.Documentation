@@ -68,7 +68,5 @@ serve port="8000":
 
 # Remove synced output (recoverable via re-sync). Does not touch game files.
 clean:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if command -v trash-put >/dev/null; then trash-put ./api ./tutorials; else rm -rf ./api ./tutorials; fi
-    echo "cleaned ./api ./tutorials (run 'just sync' to restore)"
+    rm -rf ./api ./tutorials
+    @echo "cleaned ./api ./tutorials (run 'just sync' to restore)"
