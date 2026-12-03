@@ -15,7 +15,7 @@ Scripting in SFD assumes you have a fair knowledge of C#.<br>
 The following code demonstrates how to update some modifiers for all players on startup.<br>
 See the ScriptAPI documentation for a full list of available modifiers.<br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>public void AfterStartup()
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">public void AfterStartup()
 {
 	foreach(IPlayer plr in Game.GetPlayers()) 
 	{
@@ -28,5 +28,7 @@ See the ScriptAPI documentation for a full list of available modifiers.<br>
 }
 </code></pre></div></div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -14,7 +14,7 @@ Scripting in SFD assumes you have a fair knowledge of C#.<br>
 <br>
 The following code demonstrates how to listen on objects being created, damaged and terminated.<br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example script to listen on objects created, damaged and terminated.
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">// Example script to listen on objects created, damaged and terminated.
 public void OnStartup()
 {
 	Game.Events.StartObjectCreatedCallback(OnObjectCreated);
@@ -50,5 +50,7 @@ public void OnObjectTerminated(IObject[] objs) {
 </code></pre></div>
 </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

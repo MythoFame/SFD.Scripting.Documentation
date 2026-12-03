@@ -19,7 +19,7 @@ This script will show you how to create a button at the start of the round and w
 <br>
 You can try this script in an empty map. Just copy-paste it into the script window and test run the map.<br>
 
-<pre class="nfo">// OnStartup is run when the script starts running.
+<pre class="nfo"><code class="language-csharp">// OnStartup is run when the script starts running.
 public void OnStartup()
 {
 	// Create ground
@@ -51,7 +51,9 @@ private void CreateGround()
 	IObject ground = Game.CreateObject("Concrete07B", new Vector2(8f*(-4.5f), 8f*(-1.5f)), 0f);
 	Point sizeFactor = new Point(10, 1);
 	ground.SetSizeFactor(sizeFactor);
-}</pre></div>
+}</code></pre></div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

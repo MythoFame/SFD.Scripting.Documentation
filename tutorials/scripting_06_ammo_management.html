@@ -15,7 +15,7 @@ Scripting in SFD assumes you have a fair knowledge of C#.<br>
 This part will illustrate in the code how to manipulate player item ammo.<br>
 <br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">
 		IPlayer plr = ... // any player instance
 		
 		// Example to set 5 rounds to the current primary weapon.
@@ -52,7 +52,7 @@ This part will illustrate in the code how to manipulate player item ammo.<br>
 
 This also allows you to create some more creative scripts like the last round in every magazine in the weapon will bounce or similar:
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example script to give the last round in every magazine the ability to bounce if no powerup is already active.
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">// Example script to give the last round in every magazine the ability to bounce if no powerup is already active.
 public void OnStartup()
 {
 	Game.Events.StartUpdateCallback(OnUpdate, 0);
@@ -87,5 +87,7 @@ public void OnUpdate(float ms)
 }
 </code></pre></div></div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

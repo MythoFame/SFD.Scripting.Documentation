@@ -13,7 +13,7 @@
 Scripting in SFD assumes you have a fair knowledge of C#.<br>
 <br>
 The following code demonstrates how to listen on player damage events.
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example script to read player damage 
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">// Example script to read player damage 
 public void OnStartup()
 {
 	Game.Events.StartPlayerDeathCallback(OnPlayerDeath);
@@ -43,5 +43,7 @@ public void OnPlayerDeath(IPlayer player, PlayerDeathArgs args)
 </code></pre></div>
 </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -14,7 +14,7 @@ Scripting in SFD assumes you have a fair knowledge of C#.<br>
 <br>
 The following code demonstrates how to randomize a player's outfit when pressing a button.<br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>static Random RND = new Random();
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">static Random RND = new Random();
 
 public void ButtonPressed(TriggerArgs args)
 {
@@ -56,12 +56,14 @@ public IProfileClothingItem GetRandomItem(string[] items)
 
 <br>
 You can also get a profile directly from an IObjectPlayerProfileInfo tile in your map.
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>		IObjectPlayerProfileInfo prof = Game.GetObject&lt;IObjectPlayerProfileInfo&gt;("ProfileA");
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">		IObjectPlayerProfileInfo prof = Game.GetObject&lt;IObjectPlayerProfileInfo&gt;("ProfileA");
 		if (prof != null) {
 			plr.SetProfile(prof.GetProfile());
 		}
 
 </code></pre></div></div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

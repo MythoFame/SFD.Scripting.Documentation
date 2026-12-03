@@ -22,10 +22,10 @@ Triggers are tiles that can be activated to call a method in your script, perfor
 <br>
 All triggers have a property which can be filled with the name of the method to run when the trigger is activated (can be left blank) (for example the StartupTrigger have the property "Script Method"). The method in your script must have the following signature:<br>
 
-<pre class="nfo">public void MyMethodName(TriggerArgs args)
+<pre class="nfo"><code class="language-csharp">public void MyMethodName(TriggerArgs args)
 { 
 	// code
-}</pre>
+}</code></pre>
 
 <br>
 where MyMethodName must match the method typed in the property on the trigger.<br>
@@ -50,10 +50,10 @@ Try it yourself:<br>
 3: For the "Script Method" property for Button00 type in "MyButtonPressed".<br>
 <br>
 4: Open the script editor and type the following:
-<pre class="nfo">public void MyButtonPressed(TriggerArgs args)
+<pre class="nfo"><code class="language-csharp">public void MyButtonPressed(TriggerArgs args)
 {
    Game.ShowPopupMessage("I pushed the button");
-}</pre>
+}</code></pre>
 
 5: Compile the script in the script editor using F5 and correct any errors.<br>
 <br>
@@ -62,7 +62,7 @@ Try it yourself:<br>
 Let's show the user's name in the text instead of "I".<br>
 7: Open the script editor again and type the following instead:<br>
 
-<pre class="nfo">public void MyButtonPressed(TriggerArgs args)
+<pre class="nfo"><code class="language-csharp">public void MyButtonPressed(TriggerArgs args)
 {
    string text = "I pushed the button";
    if ((args.Sender != null) &amp;&amp; (args.Sender is IPlayer)) // failsafe
@@ -71,10 +71,12 @@ Let's show the user's name in the text instead of "I".<br>
       text = string.Format("{0} pushed the button", pushingButtonPlayer.Name);
    }
    Game.ShowPopupMessage(text);
-}</pre>
+}</code></pre>
 
 <br>
 8: Test run your map and push the button.</div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

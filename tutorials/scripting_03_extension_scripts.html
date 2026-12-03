@@ -22,7 +22,7 @@ Let's create an extension script to show the principle and load in into an exist
 We will create a script that will create a TimerTrigger, set it up to tick each 300 ms and call an update method which will check some player is standing still in the same place for too long. If so a mine will spawn at the feet of the player.<br>
 You can construct this script in an empty map to check that it compiles and runs as it should.<br>
 
-<pre class="nfo">// CampingMines by Gurt.
+<pre class="nfo"><code class="language-csharp">// CampingMines by Gurt.
 // Create mines at the feet of any stale/non-moving player after a certain delay.
 
 // OnStartup is run when the script starts running.
@@ -113,7 +113,7 @@ private class PlayerMineTracker
             Game.CreateObject("WPNMINETHROWN", m_player.GetWorldPosition());
         }
     }
-}</pre>
+}</code></pre>
 
 <h3>Create as an Extension Script</h3>
 </br>* To create a script package
@@ -146,7 +146,7 @@ private class PlayerMineTracker
 </br>Players will see loaded script names when matches restart.<br>
 </br>
 <strong class="text-strong"><span style="font-size:150%;line-height:116%">Script Lifecycle Events</span></strong><br>
-<pre class="nfo">
+<pre class="nfo"><code class="language-csharp">
 public void OnStartup()
  {
     // The game will always call the following method "public void OnStartup()" during a map start (or script activates). 
@@ -177,8 +177,10 @@ public void OnStartup()
     // Perform some cleanup here or store some final information to Game.Data/Game.LocalStorage/Game.SessionStorage if needed.
     
  }
-</pre>
+</code></pre>
 </br>
 </br>
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

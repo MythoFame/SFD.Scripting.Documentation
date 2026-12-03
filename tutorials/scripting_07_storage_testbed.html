@@ -13,7 +13,7 @@
 Scripting in SFD assumes you have a fair knowledge of C#.<br>
 <br>
 The following code demonstrates how to use the local storage feature.
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>int timesStarted = 0;
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">int timesStarted = 0;
 
 public void OnStartup()
 {
@@ -39,5 +39,7 @@ There's 3 different types of storages:<br>
 <li>Game.GetSharedStorage("KEY") - Like local storage but globally shared between scripts based on the specified key. Functional in the 1.3.0 update. Use this if you want to be able to store and read data between different scripts. Beware that any script can manipulate data contained within this storage!</li>
 </ul></div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

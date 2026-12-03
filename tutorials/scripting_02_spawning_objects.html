@@ -25,10 +25,10 @@ Let's create a button that will spawn a barrel in the centre of the map when pre
 3: For the "Script Method" property for Button00 type in "MyButtonPressed".<br>
 <br>
 4: Open the script editor and type the following:
-<pre class="nfo">public void MyButtonPressed(TriggerArgs args)
+<pre class="nfo"><code class="language-csharp">public void MyButtonPressed(TriggerArgs args)
 {
 	Game.CreateObject("Barrel00", Vector2.Zero, 0f);
-}</pre>
+}</code></pre>
 
 Note: Barrel00 is the tile's name as seen in the tile-list in the editor.<br>
 <br>
@@ -36,7 +36,7 @@ Note: Barrel00 is the tile's name as seen in the tile-list in the editor.<br>
 <br>
 Let's change the code so a crate will spawn 80 world units above the button instead.<br>
 6: Open the script editor and type the following instead (comments not mandatory to include):
-<pre class="nfo">public void MyButtonPressed(TriggerArgs args)
+<pre class="nfo"><code class="language-csharp">public void MyButtonPressed(TriggerArgs args)
 {
 	Vector2 worldPosition = Vector2.Zero;
 	if ((args.Caller != null) &amp;&amp; (args.Caller is IObject)) // failsafe
@@ -45,7 +45,7 @@ Let's change the code so a crate will spawn 80 world units above the button inst
 		worldPosition = myButton.GetWorldPosition() + new Vector2(0f, 80f);
 	}
 	Game.CreateObject("Crate00", worldPosition, 0f);
-}</pre>
+}</code></pre>
 
 7: Test run the map. Crate00 will spawn 80 world units above the button each time it's pressed.<br>
 <br>
@@ -53,7 +53,7 @@ Let's change the code so each spawned crate will spawn a little further away fro
 <br>
 8: Open the script editor and type the following instead (comments not mandatory to include):<br>
 
-<pre class="nfo">int buttonPressCount = 0;
+<pre class="nfo"><code class="language-csharp">int buttonPressCount = 0;
 public void MyButtonPressed(TriggerArgs args)
 {
 	buttonPressCount ++;
@@ -79,9 +79,11 @@ public void MyButtonPressed(TriggerArgs args)
 		}
 		buttonPressCount = 0;
 	}
-}</em></pre><em class="text-italics"><br>
+}</em></code></pre><em class="text-italics"><br>
 <br>
 9: Test run the map. Press the button 4 times and 4 crates will spawn. Press the button a fifth time and all crates will be destroyed.</em></div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

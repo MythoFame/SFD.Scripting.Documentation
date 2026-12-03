@@ -14,7 +14,7 @@ Scripting in SFD assumes you have a fair knowledge of C#.<br>
 <br>
 The following code demonstrates how to listen on triggered explosions.<br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>Events.ExplosionHitCallback m_explosionHitEvent = null;
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">Events.ExplosionHitCallback m_explosionHitEvent = null;
          
  public void OnStartup() {
 	m_explosionHitEvent = Game.Events.StartExplosionHitCallback(OnExplosionHit);
@@ -40,5 +40,7 @@ The following code demonstrates how to listen on triggered explosions.<br>
 Note: If you only want to listen on player damage you could use the PlayerDamageCallback event instead.<br>
  </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

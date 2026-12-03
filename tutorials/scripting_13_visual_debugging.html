@@ -16,7 +16,7 @@ The following code demonstrates how to draw lines, circles and areas for debuggi
 <br>
 The visual debug information is cleared after the next drawn frame so if you want to constantly monitor some information you need to keep drawing it in an update loop.<br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>public void OnStartup()
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">public void OnStartup()
 {
 	if (Game.IsEditorTest) {
 		Game.Events.StartUpdateCallback(DrawDebugOnUpdate, 0);
@@ -40,5 +40,7 @@ public void DrawDebugOnUpdate(float ms)
 </code></pre></div>
 </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

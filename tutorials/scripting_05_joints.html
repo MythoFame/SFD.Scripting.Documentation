@@ -18,7 +18,7 @@ The following scripts show how to create some different joints through script.<b
 <br>
 You can try this script in an empty map. Just copy-paste it into the script window and test run the map.<br>
 
-<pre class="nfo">// DISTANCE JOINT TEST
+<pre class="nfo"><code class="language-csharp">// DISTANCE JOINT TEST
 public void OnStartup()
 {
         // Create ground
@@ -55,14 +55,14 @@ private void CreateGround()
 	IObject ground = Game.CreateObject("Concrete07B", new Vector2(8f*(-4.5f), 8f*(-1.5f)), 0f);
 	Point sizeFactor = new Point(10, 1);
 	ground.SetSizeFactor(sizeFactor);
-}</pre>
+}</code></pre>
 
 <br>
 <strong class="text-strong"><span style="font-size:150%;line-height:116%">Weld Joint</span></strong><br>
 <br>
 You can try this script in an empty map. Just copy-paste it into the script window and test run the map.<br>
 
-<pre class="nfo">// WELD JOINT TEST
+<pre class="nfo"><code class="language-csharp">// WELD JOINT TEST
 public void OnStartup()
 {
         // Create ground
@@ -95,14 +95,14 @@ private void CreateGround()
 	IObject ground = Game.CreateObject("Concrete07B", new Vector2(8f*(-4.5f), 8f*(-1.5f)), 0f);
 	Point sizeFactor = new Point(10, 1);
 	ground.SetSizeFactor(sizeFactor);
-}</pre>
+}</code></pre>
 
 <br>
 <strong class="text-strong"><span style="font-size:150%;line-height:116%">Elevator Attachment Joint</span></strong><br>
 <br>
 You can try this script in an empty map. Just copy-paste it into the script window and test run the map.<br>
 
-<pre class="nfo">// ELEVATOR ATTACHMENT JOINT TEST
+<pre class="nfo"><code class="language-csharp">// ELEVATOR ATTACHMENT JOINT TEST
 public void OnStartup()
 {
 	// Create ground
@@ -139,14 +139,14 @@ private void CreateGround()
 	IObject ground = Game.CreateObject("Concrete07B", new Vector2(8f*(-4.5f), 8f*(-1.5f)), 0f);
 	Point sizeFactor = new Point(10, 1);
 	ground.SetSizeFactor(sizeFactor);
-}</pre>
+}</code></pre>
 
 <br>
 <strong class="text-strong"><span style="font-size:150%;line-height:116%">Pull Joint</span></strong><br>
 <br>
 You can try this script in an empty map. Just copy-paste it into the script window and test run the map.<br>
 
-<pre class="nfo">// PULL JOINT TEST
+<pre class="nfo"><code class="language-csharp">// PULL JOINT TEST
 public void OnStartup()
 {
 	// Create ground
@@ -185,13 +185,13 @@ private void CreateGround()
 	IObject ground = Game.CreateObject("Concrete07B", new Vector2(8f*(-4.5f), 8f*(-1.5f)), 0f);
 	Point sizeFactor = new Point(10, 1);
 	ground.SetSizeFactor(sizeFactor);
-}</pre>
+}</code></pre>
 
 <strong class="text-strong"><span style="font-size:150%;line-height:116%">Rail Joint</span></strong><br>
 <br>
 You can try this script in an empty map. Just copy-paste it into the script window and test run the map.<br>
 
-<pre class="nfo">// RAIL JOINT TEST
+<pre class="nfo"><code class="language-csharp">// RAIL JOINT TEST
 public void OnStartup()
 {
 	// Create ground
@@ -231,13 +231,13 @@ private void CreateGround()
 	IObject ground = Game.CreateObject("Concrete07B", new Vector2(8f*(-4.5f), 8f*(-1.5f)), 0f);
 	Point sizeFactor = new Point(10, 1);
 	ground.SetSizeFactor(sizeFactor);
-}</pre>
+}</code></pre>
 
 <strong class="text-strong"><span style="font-size:150%;line-height:116%">Pulley Joint</span></strong><br>
 <br>
 You can try this script in an empty map. Just copy-paste it into the script window and test run the map.<br>
 
-<pre class="nfo">// PULLEY JOINT TEST
+<pre class="nfo"><code class="language-csharp">// PULLEY JOINT TEST
 public void OnStartup()
 {
 	// Create ground
@@ -282,7 +282,9 @@ private void CreateGround()
 	IObject ground = Game.CreateObject("Concrete07B", new Vector2(8f*(-4.5f), 8f*(-1.5f)), 0f);
 	Point sizeFactor = new Point(10, 1);
 	ground.SetSizeFactor(sizeFactor);
-}</pre></div>
+}</code></pre></div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

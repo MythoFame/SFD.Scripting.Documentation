@@ -14,7 +14,7 @@ Scripting in SFD assumes you have a fair knowledge of C#.
 <br>
 The following code demonstrates how to listen on player creation (when a player is created) and termination (when a player is killed/destroyed/removed).
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>Events.PlayerCreatedCallback m_playerCreatedCallback = null;
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">Events.PlayerCreatedCallback m_playerCreatedCallback = null;
 Events.ObjectTerminatedCallback m_objectTerminatedEvent = null;
 
 public void OnStartup() {
@@ -44,5 +44,7 @@ public void OnObjectTerminated(IObject[] objs) {
 </code></pre></div>
 </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

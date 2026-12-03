@@ -14,7 +14,7 @@ Scripting in SFD assumes you have a fair knowledge of C#.<br>
 <br>
 The following code demonstrates how to perform RayCasts in the world between two points.<br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">
 // Example script how to RayCast in the world from a player and show some debugging information about the hit objects while testing the map in the editor.
 public void OnStartup()
 {
@@ -59,7 +59,7 @@ public void OnUpdate(float ms)
 </code></pre></div>
 
 To perform a HitTest on any IObject simply use the bool IObject.HitTest(Vector2 position) function. You can also perform RayCasts on individual IObjects.
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>IObject obj = ... // any IObject instance
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">IObject obj = ... // any IObject instance
 
 if (obj.HitTest(Vector2.Zero)) {
 	// Object overlaps the center of the world
@@ -73,5 +73,7 @@ if (obj.RayCast(pA, pB, true).Hit) {
 </code></pre></div>
 </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -17,7 +17,7 @@ The following code demonstrates how to listen on user joining and leaving mid-ga
 <br>
 You can test these events using 'Test Options' in the map editor while test running your map by selecting/deselecting a player in a slot.<br>
 <br>
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>Events.UserJoinCallback m_userJoinCallback = null;
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">Events.UserJoinCallback m_userJoinCallback = null;
 Events.UserLeaveCallback m_userLeaveCallback = null;
 
 public void OnStartup() {
@@ -39,5 +39,7 @@ public void OnUserLeave(IUser[] users, DisconnectionType type) {
 </code></pre></div>
 </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -17,7 +17,7 @@ The following code demonstrates how to read and remove fire.<br>
 This is a limited instruction set. All you can do is to read a limited set of data from current fire nodes and remove individual fire nodes in the game. The fire system is old and this is what can easily be done in the API without refactoring a huge set of code.<br>
 <br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example how to create a "no-fire zone" around the middle of the map
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">// Example how to create a "no-fire zone" around the middle of the map
 public void OnStartup()
 {
 	Events.UpdateCallback.Start(OnUpdate, 0);
@@ -49,5 +49,7 @@ public void OnUpdate(float ms)
 </code></pre></div>
 </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -14,7 +14,7 @@ Scripting in SFD assumes you have a fair knowledge of C#.<br>
 <br>
 The following code demonstrates how to manipulate projectiles and listen on projectile hit events.<br>
 
-<div class="codebox"><p>Code: </p><pre class="nfo"><code>// Example script to manipulate projectiles
+<div class="codebox"><p>Code: </p><pre class="nfo"><code class="language-csharp">// Example script to manipulate projectiles
 public void OnStartup()
 {
 	Game.Events.StartUpdateCallback(OnUpdate, 0);
@@ -74,5 +74,7 @@ Note: If you only want to listen on player damage you could use the PlayerDamage
 <br>
 </div>
 
+<script src="../assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>
