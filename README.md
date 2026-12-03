@@ -22,10 +22,10 @@ Both sections are the raw HTML **bundled with the game**:
 Syncing is manual: copy the bundled HTML over the site folders with [`just`](https://just.systems/).
 
 ```sh
-# Sync on dev and commit api/ + tutorials/ if anything changed
+# Sync on dev: copy, post-process, and commit api/ + tutorials/ if anything changed
 # (defaults to ~/.local/share/Steam/...; override with SFD_DIR=/path/to/game,
 #  e.g. the Flatpak location ~/.var/app/com.valvesoftware.Steam/.local/share/Steam/...)
-just sync-commit v=<x.y.z>
+just sync v=<x.y.z>
 
 # Preview locally, then open both pages
 just serve
