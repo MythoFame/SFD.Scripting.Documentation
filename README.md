@@ -21,7 +21,9 @@ The root [`index.html`](index.html) is hand-written (Bootstrap, follows your sys
 light/dark theme). The tutorials keep their game markup, but `just post` replaces
 their stylesheet with the committed [`assets/tutorials.css`](assets/tutorials.css)
 on every sync. Vendored [`assets/bootstrap.min.css`](assets/bootstrap.min.css)
-(Bootstrap 5.3.9, MIT) styles both with no CDN needed.
+(Bootstrap 5.3.9, MIT) styles both with no CDN needed, and vendored
+highlight.js (`assets/highlight.min.js`, GitHub light/dark themes) highlights
+every C# snippet — `just post` tags all `pre.nfo` blocks and injects the loader.
 
 ## 🚀 Updating after a game patch
 

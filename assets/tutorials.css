@@ -1,18 +1,20 @@
 @import url("../assets/bootstrap.min.css");
+@import url("../assets/hljs-github.min.css") screen and (prefers-color-scheme: light);
+@import url("../assets/hljs-github-dark.min.css") screen and (prefers-color-scheme: dark);
 
 /* SFD tutorial theme. This file is the committed source; `just post` copies it
  * over tutorials/style.css on every sync, so the game bundle stays pristine.
  * Colors follow the system theme via prefers-color-scheme. */
 
 :root {
-  --sfd-body-bg: #e8e6e1;
+  --sfd-body-bg: #e9ecef;
   --sfd-content-bg: #ffffff;
   --sfd-text: #212529;
   --sfd-accent: #0d6efd;
   --sfd-accent-hover: #0a58ca;
-  --sfd-code-bg: #f1efe9;
+  --sfd-code-bg: #f8f9fa;
   --sfd-code-text: #212529;
-  --sfd-border: #d6d2c7;
+  --sfd-border: #dee2e6;
 }
 
 @media (prefers-color-scheme: dark) {
