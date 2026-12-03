@@ -20,10 +20,9 @@ TUTORIALS = ROOT / "tutorials"
 
 
 def patch_stylesheet() -> None:
-    src = ROOT / "assets" / "tutorials.css"
     dst = TUTORIALS / "style.css"
-    shutil.copyfile(src, dst)
-    print(f"patched {dst.relative_to(ROOT)} from {src.relative_to(ROOT)}")
+    dst.write_text('@import url("../assets/tutorials.css");\n')
+    print(f"patched {dst.relative_to(ROOT)} to import assets/tutorials.css")
 
 
 def normalize_permissions() -> None:
